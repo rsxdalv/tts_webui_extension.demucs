@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "demucs-tts",
+  "title": "Demucs",
+  "state": {
+    "audio": {
+      "__type": "local_cache_file",
+      "path": "https://www.mfiles.co.uk/mp3-downloads/gs-cd-track2.mp3"
+    }
+  },
+  "history": "demucs-tts",
+  "data": {},
+  "calls": {
+    "ext": [
+      "generate"
+    ],
+    "host": [
+      "history.add"
+    ],
+    "logic": []
+  },
+  "root": {
+    "type": "div",
+    "children": [
+      {
+        "type": "div",
+        "props": {
+          "className": "flex w-full flex-col gap-4 p-4"
+        },
+        "children": [
+          {
+            "type": "div",
+            "props": {
+              "className": "flex w-full gap-4"
+            },
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex w-96 flex-col gap-y-2"
+                },
+                "children": [
+                  {
+                    "type": "FileInput",
+                    "props": {
+                      "bind": "audio",
+                      "label": "Audio"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "disabled": "!audio",
+                      "onClick": {
+                        "call": "ext:generate",
+                        "then": [
+                          {
+                            "call": "host:history.add"
+                          }
+                        ]
+                      }
+                    },
+                    "children": [
+                      "Split with Demucs"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex min-w-0 flex-1 flex-col gap-y-2"
+                },
+                "children": [
+                  {
+                    "type": "AudioOutput",
+                    "props": {
+                      "label": "Demucs output (newest stem first)"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "History",
+            "props": {
+              "filter": [
+                "sendToDemucs"
+              ],
+              "labelKey": "typeName"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

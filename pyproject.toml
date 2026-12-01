@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tts_webui_extension.demucs"
-version = "0.0.4"
+version = "0.1.0"
 description = "Demucs is a music source separation model that can separate drums, bass, vocals, and other instruments"
 readme = "README.md"
 authors = [
@@ -26,6 +26,9 @@ Homepage = "https://github.com/rsxdalv/tts_webui_extension.demucs"
 
 [tool.setuptools]
 include-package-data = true
+
+[tool.setuptools.package-data]
+"tts_webui_extension.demucs" = ["ui/*.json", "ui/*.js"]
 
 [tool.setuptools.packages.find]
 # This will find all namespace packages automatically
